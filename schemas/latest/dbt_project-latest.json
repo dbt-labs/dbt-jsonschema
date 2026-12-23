@@ -426,6 +426,59 @@
     "file_format": {
       "type": "string"
     },
+    "freshness_definition": {
+      "default": {
+        "error_after": {
+          "count": 2,
+          "period": "day"
+        },
+        "warn_after": {
+          "count": 1,
+          "period": "day"
+        }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "error_after": {
+              "$ref": "#/$defs/freshness_rules"
+            },
+            "filter": {
+              "type": "string"
+            },
+            "warn_after": {
+              "$ref": "#/$defs/freshness_rules"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "const": null
+        }
+      ]
+    },
+    "freshness_rules": {
+      "type": "object",
+      "required": [
+        "count",
+        "period"
+      ],
+      "properties": {
+        "count": {
+          "$ref": "#/$defs/number_or_jinja_string"
+        },
+        "period": {
+          "type": "string",
+          "enum": [
+            "day",
+            "hour",
+            "minute"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "grant_access_to": {
       "title": "Authorized views",
       "description": "Configuration, specific to BigQuery adapter, used to setup authorized views.",
@@ -747,6 +800,17 @@
           }
         ]
       }
+    },
+    "number_or_jinja_string": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/jinja_string"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "additionalProperties": false
     },
     "on_configuration_change": {
       "type": "string",
@@ -1100,6 +1164,15 @@
         "+enabled": {
           "$ref": "#/$defs/boolean_or_jinja_string"
         },
+        "+freshness": {
+          "$ref": "#/$defs/freshness_definition"
+        },
+        "+loaded_at_field": {
+          "type": "string"
+        },
+        "+loaded_at_query": {
+          "type": "string"
+        },
         "+meta": {
           "$ref": "#/$defs/meta"
         },
@@ -1108,6 +1181,15 @@
         },
         "enabled": {
           "$ref": "#/$defs/boolean_or_jinja_string"
+        },
+        "freshness": {
+          "$ref": "#/$defs/freshness_definition"
+        },
+        "loaded_at_field": {
+          "type": "string"
+        },
+        "loaded_at_query": {
+          "type": "string"
         },
         "meta": {
           "$ref": "#/$defs/meta"
