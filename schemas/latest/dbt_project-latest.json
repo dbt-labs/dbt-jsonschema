@@ -617,6 +617,12 @@
         "+transient": {
           "$ref": "#/$defs/boolean_or_jinja_string"
         },
+        "+unique_key": {
+          "$ref": "#/$defs/string_or_array_of_strings"
+        },
+        "+unlogged": {
+          "$ref": "#/$defs/unlogged"
+        },
         "access": {
           "$ref": "#/$defs/access"
         },
@@ -723,6 +729,12 @@
         },
         "transient": {
           "$ref": "#/$defs/boolean_or_jinja_string"
+        },
+        "unique_key": {
+          "$ref": "#/$defs/string_or_array_of_strings"
+        },
+        "unlogged": {
+          "$ref": "#/$defs/unlogged"
         }
       },
       "additionalProperties": {
@@ -1178,6 +1190,14 @@
           }
         ]
       }
+    },
+    "unlogged": {
+      "description": "Configuration specific to Postgres adapter used to create tables as unlogged.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/boolean_or_jinja_string"
+        }
+      ]
     },
     "updated_at": {
       "type": "string"

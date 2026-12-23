@@ -60,6 +60,13 @@ models:
       +grants:
         privilege: role
         privileges: ["select_user", "select_cruiser"]
+    postgres_unlogged:
+      +unlogged: true
+    incremental_models:
+      +materialized: incremental
+      +unique_key: [id, loaded_at]
+      single_key:
+        unique_key: id
     materialized_views:
       +materialized: materialized_view
       +auto_refresh: true
